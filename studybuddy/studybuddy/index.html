@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyBuddy – Your Smart Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            <path d="M9 10l2 2 4-4" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">StudyBuddy</span>
+          <span class="brand-tagline">Your Smart Study Planner</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="sync-badge" id="syncBadge" title="Storage status">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="syncText">LocalStorage Ready</span>
+        </div>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggle"
+          aria-label="Toggle dark mode"
+          title="Switch light/dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Welcome Hero Dashboard -->
+    <section class="hero-card card" aria-labelledby="welcomeHeading">
+      <div class="hero-content">
+        <div class="hero-meta">
+          <span class="date-pill" id="currentDate">Today</span>
+          <span class="clock-pill" id="currentClock">--:--</span>
+        </div>
+
+        <h1 id="welcomeHeading" class="hero-title">
+          <span id="greetingText">Welcome back</span>,
+          <button type="button" class="name-edit-btn" id="studentNameBtn" title="Click to customize your name">
+            <span id="studentName">Scholar</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+          </button>
+        </h1>
+
+        <p class="hero-subtitle" id="heroSubtitle">
+          Organize your subjects, stay on schedule, and turn every study block into real momentum.
+        </p>
+
+        <!-- Linear Progress Bar -->
+        <div class="linear-progress-wrap">
+          <div class="linear-progress-header">
+            <span>Daily Study Progress</span>
+            <strong id="progressSummaryLabel">0 of 0 tasks completed</strong>
+          </div>
+          <div class="linear-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="linearProgressBar">
+            <div class="linear-progress-fill" id="linearProgressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Circular Progress Ring -->
+      <div class="progress-ring-card">
+        <div class="ring-wrapper">
+          <svg class="progress-ring" viewBox="0 0 140 140" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6366f1" />
+                <stop offset="50%" stop-color="#8b5cf6" />
+                <stop offset="100%" stop-color="#14b8a6" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="70" cy="70" r="56" />
+            <circle class="ring-fill" id="progressRingCircle" cx="70" cy="70" r="56" />
+          </svg>
+          <div class="ring-center">
+            <span class="ring-percent" id="progressPercent">0%</span>
+            <span class="ring-caption">Daily Goal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Metrics Row -->
+    <section class="stats-grid" aria-label="Study metrics overview">
+      <article class="stat-card card">
+        <div class="stat-icon stat-icon-indigo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+        </div>
+        <div>
+          <p class="stat-label">Total Tasks</p>
+          <p class="stat-value" id="statTotal">0</p>
+        </div>
+      </article>
+
+      <article class="stat-card card">
+        <div class="stat-icon stat-icon-teal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+        </div>
+        <div>
+          <p class="stat-label">Completed</p>
+          <p class="stat-value" id="statCompleted">0</p>
+        </div>
+      </article>
+
+      <article class="stat-card card">
+        <div class="stat-icon stat-icon-amber" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+        </div>
+        <div>
+          <p class="stat-label">Remaining</p>
+          <p class="stat-value" id="statRemaining">0</p>
+        </div>
+      </article>
+
+      <article class="stat-card card">
+        <div class="stat-icon stat-icon-rose" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+          </svg>
+        </div>
+        <div>
+          <p class="stat-label">Study Time</p>
+          <p class="stat-value" id="statMinutes">0m</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Main Dashboard Grid -->
+    <main class="main-grid">
+      <!-- Left Column: Add Task + Motivational Quote -->
+      <div class="left-column">
+        <!-- Add Study Task Card -->
+        <section class="card form-card" aria-labelledby="addTaskHeading">
+          <div class="card-header">
+            <div>
+              <h2 id="addTaskHeading">Add Study Task</h2>
+              <p class="card-subtitle">Plan a focused session with subject &amp; time</p>
+            </div>
+            <span class="card-badge">+ New</span>
+          </div>
+
+          <form id="taskForm" class="task-form" novalidate>
+            <div class="form-group">
+              <label for="taskTitle">Study Topic / Task</label>
+              <input
+                type="text"
+                id="taskTitle"
+                name="title"
+                placeholder="e.g., Practice Calculus Derivatives"
+                maxlength="120"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="taskSubject">Subject</label>
+                <select id="taskSubject" name="subject" required>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Biology">Biology</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Literature">Literature</option>
+                  <option value="History">History</option>
+                  <option value="Languages">Languages</option>
+                  <option value="General">General Study</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="taskTime">Scheduled Time</label>
+                <input
+                  type="time"
+                  id="taskTime"
+                  name="time"
+                  value="16:00"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="taskDuration">Duration (mins)</label>
+                <input
+                  type="number"
+                  id="taskDuration"
+                  name="duration"
+                  min="5"
+                  max="480"
+                  step="5"
+                  value="45"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority" name="priority">
+                  <option value="medium">Medium</option>
+                  <option value="high">High Focus</option>
+                  <option value="low">Light Review</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+
+            <button type="submit" class="btn btn-primary btn-full" id="addTaskBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Add to Study Plan
+            </button>
+          </form>
+        </section>
+
+        <!-- Motivational Quote Card -->
+        <section class="card quote-card" aria-labelledby="quoteHeading">
+          <div class="quote-top">
+            <span class="quote-pill" id="quoteHeading">Daily Inspiration</span>
+            <button
+              type="button"
+              class="btn-ghost-sm"
+              id="newQuoteBtn"
+              title="Show another motivational quote"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10" />
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+              </svg>
+              New Quote
+            </button>
+          </div>
+
+          <blockquote class="quote-body" id="quoteContainer">
+            <p class="quote-text" id="quoteText">
+              "Success is the sum of small efforts, repeated day in and day out."
+            </p>
+            <footer class="quote-author" id="quoteAuthor">— Robert Collier</footer>
+          </blockquote>
+        </section>
+      </div>
+
+      <!-- Right Column: Study Task List -->
+      <section class="card tasks-card" aria-labelledby="tasksHeading">
+        <div class="tasks-header">
+          <div>
+            <h2 id="tasksHeading">Today's Study Schedule</h2>
+            <p class="card-subtitle">Check off completed blocks to update your daily score</p>
+          </div>
+
+          <button type="button" class="btn-ghost-sm danger-ghost" id="clearCompletedBtn">
+            Clear Completed
+          </button>
+        </div>
+
+        <!-- Filters & Search -->
+        <div class="tasks-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter study tasks">
+            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-tab" data-filter="pending" role="tab" aria-selected="false">Pending</button>
+            <button type="button" class="filter-tab" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+          </div>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search subject or topic..."
+              aria-label="Search study tasks"
+            />
+          </div>
+        </div>
+
+        <!-- Task List Container -->
+        <ul class="task-list" id="taskList" aria-live="polite"></ul>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+          </div>
+          <h3 id="emptyTitle">No study tasks here yet</h3>
+          <p id="emptyDesc">Add a subject and study time on the left to build your daily plan.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Name Customization Modal -->
+  <div class="modal-backdrop" id="nameModal" hidden>
+    <div class="modal-card card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Personalize Your Dashboard</h3>
+      <p class="card-subtitle">What should StudyBuddy call you?</p>
+      <form id="nameForm" class="modal-form">
+        <input
+          type="text"
+          id="nameInput"
+          maxlength="32"
+          placeholder="Enter your name"
+          required
+        />
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelNameBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Name</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
